@@ -2,7 +2,7 @@
   "name": "my-app",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://Demiade-David.github.io/Oluwademilade-Portfolio",
+  "homepage": "https://github.com/Demiade-David/Oluwademilade-Portfolio",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
