@@ -26,7 +26,7 @@ const tools: Tool[] = [
   },
   {
     title: "Web Tools",
-    description: "Git, GitHub, Docker, VS Code, Figma",
+    description: "Git, GitHub, VS Code, Vercel",
     icon: "🛠️",
   },
   {
