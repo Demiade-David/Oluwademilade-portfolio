@@ -283,7 +283,7 @@ export default function Homepage() {
 
             <div className="flex flex-wrap justify-center gap-4 pt-4">
               <a
-                href="https://wa.me/2349038483660"
+                href="https://wa.me/2349095509872"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary"
@@ -299,7 +299,7 @@ export default function Homepage() {
                 GitHub Profile
               </a>
               <a
-                href="https://wa.me/2349095509872"
+                href="https://wa.me/2349038483660"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-secondary"
