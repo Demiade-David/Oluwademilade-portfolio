@@ -58,6 +58,13 @@ const projects: Project[] = [
     tags: ["React", "Quiz Game", "Education"],
     link: "https://quiz-verse-omega.vercel.app/",
   },
+    {
+    title: "ATMO",
+    description:
+      "ATMO is an advanced weather monitoring application.",
+    tags: ["React", "Weather App", "Monitoring"],
+    link: "https://atmo-eight.vercel.app/",
+  },
 ];
 
 export default function Homepage() {
@@ -125,9 +132,7 @@ export default function Homepage() {
               {/* CTA Buttons */}
               <div className="flex flex-wrap gap-4 pt-4">
                 <a
-                  href="https://wa.me/2349038483660"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#contact"
                   className="btn-primary"
                 >
                   Contact Me
