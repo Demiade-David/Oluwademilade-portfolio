@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Oluwademilade David | Software Developer & Designer",
+  title: "Oluwademilade David | Developer",
   description:
-    "Young software developer creating responsive websites and applications using modern web technologies. Based in Nigeria.",
+    "Portfolio of Oluwademilade David, a young software developer creating thoughtful web experiences from Nigeria.",
   keywords:
     "developer, portfolio, web development, React, Next.js, frontend, backend",
   authors: [{ name: "Oluwademilade David" }],
@@ -41,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#020617" />
       </head>
-      <body className="min-h-full flex flex-col bg-slate-950 text-slate-100">
+      <body className="min-h-full">
         {children}
       </body>
     </html>
