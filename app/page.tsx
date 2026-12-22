@@ -87,7 +87,7 @@ const projects: Project[] = [
 
 export default function Homepage() {
   return (
-    <main className="site-shell">
+    <main id="main-content" className="site-shell">
       <SiteNav
         links={[
           { label: "About", href: "/about" },

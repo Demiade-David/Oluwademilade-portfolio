@@ -18,6 +18,9 @@ export default function SiteNav({ links }: SiteNavProps) {
   return (
     <nav className="nav-shell" aria-label="Main navigation">
       <div className="nav-inner">
+        <Link href="#main-content" className="skip-link">
+          Skip to content
+        </Link>
         <Link href="/" className="brand" aria-label="Go to homepage">
           <span className="brand-mark">OD</span>
           <span>Oluwademilade</span>

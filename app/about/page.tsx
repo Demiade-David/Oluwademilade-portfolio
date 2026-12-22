@@ -28,7 +28,7 @@ const principles = [
 
 export default function AboutPage() {
   return (
-    <main className="site-shell about-page">
+    <main id="main-content" className="site-shell about-page">
       <SiteNav
         links={[
           { label: "About", href: "/about" },

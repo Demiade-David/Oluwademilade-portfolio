@@ -20,33 +20,57 @@ const categories = ["All", "Productivity", "Finance", "Education", "Weather"];
 
 export default function ProjectGallery({ projects }: ProjectGalleryProps) {
   const [activeCategory, setActiveCategory] = useState("All");
-  const visibleProjects =
-    activeCategory === "All"
-      ? projects
-      : projects.filter((project) => project.category === activeCategory);
+  const [query, setQuery] = useState("");
+  const normalizedQuery = query.trim().toLocaleLowerCase();
+  const visibleProjects = projects.filter((project) => {
+    const matchesCategory =
+      activeCategory === "All" || project.category === activeCategory;
+    const searchableText = [
+      project.title,
+      project.description,
+      project.category,
+      ...project.tags,
+    ]
+      .join(" ")
+      .toLocaleLowerCase();
+
+    return matchesCategory && searchableText.includes(normalizedQuery);
+  });
 
   return (
     <>
-      <div className="project-filters" role="group" aria-label="Filter projects">
-        {categories.map((category) => {
-          const count =
-            category === "All"
-              ? projects.length
-              : projects.filter((project) => project.category === category).length;
+      <div className="project-toolbar">
+        <label className="project-search">
+          <span aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search projects or tech"
+            aria-label="Search projects by name, description, or technology"
+          />
+        </label>
+        <div className="project-filters" role="group" aria-label="Filter projects">
+          {categories.map((category) => {
+            const count =
+              category === "All"
+                ? projects.length
+                : projects.filter((project) => project.category === category).length;
 
-          return (
-            <button
-              key={category}
-              type="button"
-              className="project-filter"
-              aria-pressed={activeCategory === category}
-              onClick={() => setActiveCategory(category)}
-            >
-              {category}
-              <span>{count}</span>
-            </button>
-          );
-        })}
+            return (
+              <button
+                key={category}
+                type="button"
+                className="project-filter"
+                aria-pressed={activeCategory === category}
+                onClick={() => setActiveCategory(category)}
+              >
+                {category}
+                <span>{count}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
       <div className="project-grid" aria-live="polite">
         {visibleProjects.map((project) => (
@@ -95,10 +119,16 @@ export default function ProjectGallery({ projects }: ProjectGalleryProps) {
           </article>
         ))}
       </div>
+      {visibleProjects.length === 0 && (
+        <p className="project-empty">
+          No projects match that search. Try another name, category, or technology.
+        </p>
+      )}
       <p className="project-result-count" aria-live="polite">
         Showing {visibleProjects.length}{" "}
         {visibleProjects.length === 1 ? "project" : "projects"}
         {activeCategory !== "All" ? ` in ${activeCategory}` : ""}
+        {normalizedQuery ? ` matching “${query.trim()}”` : ""}
       </p>
     </>
   );
